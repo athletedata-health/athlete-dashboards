@@ -1,0 +1,6 @@
+# your data never belongs in git
+data/*
+!data/.gitkeep
+dist/
+node_modules/
+.DS_Store

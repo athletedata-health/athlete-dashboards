@@ -6,11 +6,11 @@ Two dashboards your AI fills with your own training data: **Today** (readiness, 
 
 ## Build yours
 
-1. Connect athletedata to your AI. Connecting and building is free with the athletedata free trial. The steps are on the page for your dashboard:
+1. Copy the prompt for your dashboard:
    - Today: https://www.athletedata.health/mcp/dashboard-2027
    - Year in review: https://www.athletedata.health/mcp/dashboard-2026
-2. Copy the prompt from that page and paste it into your AI.
-3. Answer its questions. You get one HTML file you can open in any browser.
+2. Paste it into your AI. It asks you a few questions and helps you connect your watch and apps with an athletedata free trial.
+3. You get one HTML file you can open in any browser.
 
 ## For the AI
 

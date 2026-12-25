@@ -1,6 +1,6 @@
 # Build an athlete dashboard
 
-You fill two or three data files. The template does the design. Follow the steps in order.
+You fill two or three data files. The template does the design. Ask first, build while the athlete answers.
 
 ## Rules
 
@@ -12,9 +12,9 @@ You fill two or three data files. The template does the design. Follow the steps
 
 ## 1. Check the connection
 
-Do this before you download, ask or build anything else. Call `get_connection_status` and `get_data_coverage`.
+Look for athletedata's tools. If you have them, call `get_connection_status` and `get_data_coverage`.
 
-- **Tools missing:** stop and guide the athlete one step at a time. They sign up at https://athletedata.health/dashboard/integrations, connect their watch and apps and start the free trial. Then they add `https://mcp.athletedata.health/mcp` as a custom connector in their AI, sign in with the same account and paste the prompt into a new chat.
+- **Tools missing:** do not stop. Send the questions of step 2 and the connect steps in one message, and get the template ready meanwhile. If the athlete's prompt has its own connect steps and links, use those. Otherwise: sign up at https://athletedata.health/dashboard/integrations, connect every watch and app directly, start the free trial, add `https://mcp.athletedata.health/mcp` as a connector in this AI and sign in with the same account. When the athlete says it is done, look again. Still missing: ask them to switch athletedata on for this chat, and only then to paste the prompt with their answers into a new chat.
 - **Tools refuse to answer:** say what they returned. The athlete may need to sign in again or start the free trial.
 - **No app has data:** send them to https://athletedata.health/dashboard/integrations and wait.
 
@@ -22,7 +22,7 @@ Pick **one** app for the activity list: the live one with the most history, pref
 
 ## 2. Ask the athlete
 
-Read `get_athlete_context` first, so you never ask for something athletedata already knows. Then ask everything in **one** message, and wait:
+Ask right away, connected or not, everything in **one** message. If you have the tools, read `get_athlete_context` first, so you never ask for something athletedata already knows. If the athlete already answered, do not ask again.
 
 For **today**:
 1. Which race or goal matters most, with date and target time? (Offer what you found.)
@@ -36,7 +36,7 @@ For **year**:
 2. Did any session go unrecorded that should count? (Only add it with a date, sport and duration from the athlete.)
 3. Is there a workout whose name should not be shown?
 
-"Skip" is a fine answer. Leave that field out. Do not pull activities before the athlete has replied.
+"Skip" is a fine answer. Leave that field out. Preparing the template needs no answer. Pull the activities once you have the answers and the connection.
 
 ## 3. Pull the data
 

@@ -18,7 +18,7 @@ Look for athletedata's tools. If you have them, call `get_connection_status` and
 - **Tools refuse to answer:** say what they returned. The athlete may need to sign in again or start the free trial.
 - **No app has data:** send them to https://athletedata.health/dashboard/integrations and wait.
 
-Pick **one** app for the activity list: the live one with the most history, preferring the watch brand's own app (Garmin before Strava). Never add up lists from two apps: the same workout is in both.
+Pick **one** app for the activity list: the live one with the most training days in the period. If two are close, take the one whose list also has heart rate and load, then the watch brand's own app (Garmin before Strava). Never add up lists from two apps: the same workout is in both.
 
 ## 2. Ask the athlete
 
@@ -43,11 +43,11 @@ For **year**:
 | File | Today | Year in review | Tool |
 |---|---|---|---|
 | `activities.csv` | 1 January to today, at least the last 90 days | the last 12 months (in January and February: the whole previous year) | `garmin_get_activities`, `strava_get_activities`, `intervals_get_activities`, `wahoo_get_workouts`, `whoop_get_workouts`, `apple_health_get_workouts` or `terra_get_activities` |
-| `daily.csv` | last 120 days | not used | `get_daily_metrics`, plus `get_sleep_trend` for sleep stages |
+| `daily.csv` | last 120 days | not used | `get_daily_metrics`, plus `get_sleep` for the stages of each night |
 | `profile.json` | everything you have | `name`, `pulled_at`, `activity_source`, `garmin_device` | see SCHEMA.md |
 | `stream.csv` | the featured workout, optional | not used | `get_activity_stream` |
 
-**Get every page.** Ask month by month with `limit` at most 500 (a higher number is refused), and continue while the tool says there is more (`truncated`, `next_cursor`, `page_count`). A round number such as 30, 100 or 200 rows usually means the list was cut. Check that the first and last date are the ones you asked for.
+**Get every page.** Ask month by month with `limit` at most 500 (Strava: 200; a higher number is refused), and continue while the tool says there is more (`truncated`, `next_cursor`, `page_count`). A round number such as 30, 100 or 200 rows usually means the list was cut. Long answers are also cut by size, often after a few dozen workouts or two weeks of daily metrics: then ask for shorter periods. Check that the first and last date are the ones you asked for.
 
 Write one file per chunk if that is easier: `activities-2026-01.csv`, `activities-2026-02.csv`. All of them are read. If a tool result was saved to a file, convert it with a small script outside this folder instead of typing the rows.
 
@@ -62,7 +62,7 @@ node build.mjs year
 
 - `ERROR` lines name the file and line. Fix the data, not the template.
 - `CHECK` lines are likely mistakes, such as one workout counted twice. Look at each one.
-- Compare the printed totals with `get_analytics_summary` for the same dates. If they differ by more than 3 percent, find out why before you show the page.
+- Compare the printed totals with `get_analytics_summary` for the same dates. If the distance of the main sport differs by more than 3 percent, find out why before you show the page. Hours and sessions can differ more, because the summary also counts workouts that only another app has, such as walks. Do not add those: tell the athlete in one line.
 
 No Node in this environment? Say so, and offer to continue in Claude Code or Codex. Do not rebuild the design by hand.
 
@@ -74,4 +74,6 @@ Offer to save new goals or preferences to athletedata (`athlete_goal_set`, `athl
 
 ## Update it later
 
-Pull the new days, add them to the files, change `pulled_at`, and build again.
+Pull again from the old `pulled_at` day on, that day included: it was not over yet. Replace those days in the files, so no day or workout is in there twice. Set `pulled_at` to today, build again and repeat the total check.
+
+The year in review shows calendar 2026 while `pulled_at` is in January or February 2027. Do the last update then and stop. From March on it would show the last twelve months instead.

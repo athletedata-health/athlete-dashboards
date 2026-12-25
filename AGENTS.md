@@ -74,4 +74,6 @@ Offer to save new goals or preferences to athletedata (`athlete_goal_set`, `athl
 
 ## Update it later
 
-Pull the new days, add them to the files, change `pulled_at`, and build again.
+Pull again from the old `pulled_at` day on, that day included: it was not over yet. Replace those days in the files, so no day or workout is in there twice. Set `pulled_at` to today, build again and repeat the total check.
+
+The year in review shows calendar 2026 while `pulled_at` is in January or February 2027. Do the last update then and stop. From March on it would show the last twelve months instead.

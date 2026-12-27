@@ -18,7 +18,7 @@ Look for athletedata's tools. If you have them, call `get_connection_status` and
 - **Tools refuse to answer:** say what they returned. The athlete may need to sign in again or start the free trial.
 - **No app has data:** send them to https://athletedata.health/dashboard/integrations and wait.
 
-Pick **one** app for the activity list: the live one with the most training days in the period. If two are close, take the one whose list also has heart rate and load, then the watch brand's own app (Garmin before Strava). Never add up lists from two apps: the same workout is in both.
+Pick **one** app for the activity list: the live one with the most training days in the period. If two are close, take the one whose list also has heart rate and load, then the watch brand's own app (Garmin before Strava). Never add up lists from two apps: the same workout is in both. Strava's own data is not served to AI tools: if Strava holds the most, take the next fullest app and say so.
 
 ## 2. Ask the athlete
 
@@ -47,8 +47,8 @@ For **wrapped** (the 2026 recap):
 
 | File | Today | Year in review | Wrapped 2026 | Tool |
 |---|---|---|---|---|
-| `activities.csv` | 1 January to today, at least the last 90 days | the last 12 months (in January and February: the whole previous year) | 1 January 2026 to today (after 2026: to 31 December) | `garmin_get_activities`, `strava_get_activities`, `intervals_get_activities`, `wahoo_get_workouts`, `whoop_get_workouts`, `apple_health_get_workouts` or `terra_get_activities` |
-| `daily.csv` | last 120 days | not used | optional, all of 2026: `sleep_min`, `rhr`, `hrv`, `weight_kg` | `get_daily_metrics`, plus `get_sleep` for the stages of each night. Weight: the app's `..._get_body_composition` tool |
+| `activities.csv` | 1 January to today, at least the last 90 days | the last 12 months (in January and February: the whole previous year) | 1 January 2026 to today (after 2026: to 31 December) | `garmin_get_activities`, `intervals_get_activities`, `wahoo_get_workouts`, `whoop_get_workouts`, `apple_health_get_workouts` or `terra_get_activities` |
+| `daily.csv` | last 120 days | not used | optional, all of 2026: `sleep_min`, `rhr`, `hrv`, `weight_kg` | `get_daily_metrics`, plus `get_sleep` for the stages of each night. Weight: the scale's own tool (`withings_get_measurements`, or the app's `..._get_body_composition`) |
 | `profile.json` | everything you have | `name`, `pulled_at`, `activity_source`, `garmin_device` | `pulled_at`. Optional: `name` with `show_name`, and `goals` or `races_done` for races in 2026 | see SCHEMA.md |
 | `stream.csv` | the featured workout, optional | not used | not used | `get_activity_stream` |
 

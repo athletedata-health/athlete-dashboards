@@ -36,7 +36,7 @@ One row per day. Wrapped reads only `sleep_min`, `rhr`, `hrv` and `weight_kg`, f
 | `readinessVerdict` | `verdict`: go_hard, steady, easy or rest |
 | `sleepSource`, `hrvSource`, `restingHrSource` | `sleep_source`, `hrv_source`, `rhr_source` |
 
-Sleep stages come from the sleep tools, stress and body battery from the wearable's own tools. `weight_kg` (wrapped only) is the body weight in kilograms on the days it was measured, from the app's `..._get_body_composition` tool.
+Sleep stages come from the sleep tools, stress and body battery from the wearable's own tools. `weight_kg` (wrapped only) is the body weight in kilograms on the days it was measured, from the scale's own tool (`withings_get_measurements`, or the app's `..._get_body_composition`).
 
 ## stream.csv (today only, optional)
 

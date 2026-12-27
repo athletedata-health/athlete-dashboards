@@ -4,7 +4,7 @@ All files go in `data/`. CSV files have a header row and use a comma. Put quotes
 
 ## activities.csv (required)
 
-`date,sport,name,minutes,km,avg_hr,max_hr,elevation_m,load,start_time,splits`
+`date,sport,name,minutes,km,avg_hr,max_hr,elevation_m,load,start_time,splits,volume_kg`
 
 | Column | Format |
 |---|---|
@@ -18,12 +18,13 @@ All files go in `data/`. CSV files have a header row and use a comma. Put quotes
 | `load` | training load from the app, if it has one |
 | `start_time` | local time, HH:MM |
 | `splits` | runs only, optional: seconds per km, separated by a vertical bar |
+| `volume_kg` | wrapped only, optional, strength sessions: reps times kg, added up over all sets |
 
-## daily.csv (today only)
+## daily.csv (today, and optional for wrapped)
 
-One row per day.
+One row per day. Wrapped reads only `sleep_min`, `rhr`, `hrv` and `weight_kg`, for every day of 2026 you have.
 
-`date,ctl,atl,tsb,load,rhr,hrv,hrv_baseline,rhr_baseline,sleep_min,sleep_score,deep_min,rem_min,light_min,awake_min,sleep_need_min,sleep_debt_min,readiness,verdict,steps,acwr,stress,battery_charged,battery_drained,sleep_source,hrv_source,rhr_source`
+`date,ctl,atl,tsb,load,rhr,hrv,hrv_baseline,rhr_baseline,sleep_min,sleep_score,deep_min,rem_min,light_min,awake_min,sleep_need_min,sleep_debt_min,readiness,verdict,steps,acwr,stress,battery_charged,battery_drained,sleep_source,hrv_source,rhr_source,weight_kg`
 
 | From `get_daily_metrics` | Column |
 |---|---|
@@ -35,7 +36,7 @@ One row per day.
 | `readinessVerdict` | `verdict`: go_hard, steady, easy or rest |
 | `sleepSource`, `hrvSource`, `restingHrSource` | `sleep_source`, `hrv_source`, `rhr_source` |
 
-Sleep stages come from the sleep tools, stress and body battery from the wearable's own tools.
+Sleep stages come from the sleep tools, stress and body battery from the wearable's own tools. `weight_kg` (wrapped only) is the body weight in kilograms on the days it was measured, from the app's `..._get_body_composition` tool.
 
 ## stream.csv (today only, optional)
 
@@ -49,6 +50,7 @@ Only `pulled_at` is required. Leave out what you do not have.
 |---|---|
 | `pulled_at` | the athlete's local date today, YYYY-MM-DD |
 | `name`, `initials` | text, initials up to 3 letters |
+| `show_name` | wrapped only: `true` puts the first word of `name` on the page and the share card. Without it the page shows no name |
 | `accent` | hex colour. Default `#6B93FF` |
 | `tabs` | list of tabs to show: today, strength, race, calendar, workouts, analyzer, health, nutrition, year, memory, wearables. Leave out for all tabs that have data |
 | `activity_source` | the app the activities came from: Garmin, Strava, ... |
